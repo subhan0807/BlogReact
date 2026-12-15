@@ -11,7 +11,7 @@ RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
 USER root
-RUN apk update && apk upgrade --no-cache
+RUN apk update && apk upgrade --no-cache && apk add --no-cache 'nginx>=1.30.9-r0'
 USER 101
 
 COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
