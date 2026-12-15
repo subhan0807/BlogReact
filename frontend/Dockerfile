@@ -10,7 +10,9 @@ COPY . .
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
+USER root
 RUN apk update && apk upgrade --no-cache
+USER 101
 
 COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY default.conf.template /etc/nginx/templates/default.conf.template
