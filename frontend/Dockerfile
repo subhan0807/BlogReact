@@ -1,5 +1,5 @@
 ﻿FROM node:22-alpine AS build
-RUN apk update && apk upgrade --no-cache
+
 
 WORKDIR /app
 
@@ -10,6 +10,7 @@ COPY . .
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
+RUN apk update && apk upgrade --no-cache
 
 COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY default.conf.template /etc/nginx/templates/default.conf.template
