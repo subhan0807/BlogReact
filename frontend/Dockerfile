@@ -10,6 +10,7 @@ COPY . .
 RUN npm run build
 
 FROM nginx/nginx-unprivileged:stable-alpine
+RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client
 
 COPY --from=build --chown=nginx:nginx /app/dist /usr/share/nginx/html
 COPY default.conf.template /etc/nginx/templates/default.conf.template
