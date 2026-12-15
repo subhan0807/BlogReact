@@ -1,4 +1,4 @@
-﻿FROM node:22-alpine AS build
+﻿FROM nginxinc/nginx-unprivileged:stable-alpine
 
 WORKDIR /app
 
