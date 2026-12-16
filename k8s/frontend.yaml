@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -22,7 +23,7 @@ spec:
         - name: nexus-registry
       containers:
         - name: frontend
-          image: 172.31.15.132:8082/blog-frontend:19
+          image: NEXUS_REGISTRY/blog-frontend:IMAGE_TAG
           imagePullPolicy: Always
           ports:
             - containerPort: 8080

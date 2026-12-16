@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: blogapp
+  labels:
+    app.kubernetes.io/name: blogapp
+    app.kubernetes.io/part-of: marginal-blog

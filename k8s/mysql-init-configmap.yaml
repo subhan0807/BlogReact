@@ -1,0 +1,47 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: blogapp
+data:
+  01-init.sql: |
+    -- Blog App schema
+    CREATE DATABASE IF NOT EXISTS blogdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    USE blogdb;
+
+    CREATE TABLE IF NOT EXISTS users (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(120) NOT NULL,
+      email VARCHAR(190) NOT NULL UNIQUE,
+      password_hash VARCHAR(255) NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB;
+
+    CREATE TABLE IF NOT EXISTS posts (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      slug VARCHAR(280) NOT NULL UNIQUE,
+      body MEDIUMTEXT NOT NULL,
+      excerpt VARCHAR(300),
+      cover_image VARCHAR(500),
+      tag VARCHAR(60) DEFAULT 'general',
+      read_minutes INT DEFAULT 1,
+      status ENUM('draft','published') DEFAULT 'published',
+      author_id INT NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE,
+      INDEX idx_tag (tag),
+      INDEX idx_created (created_at)
+    ) ENGINE=InnoDB;
+
+    CREATE TABLE IF NOT EXISTS comments (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      post_id INT NOT NULL,
+      author_id INT NOT NULL,
+      body VARCHAR(1000) NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+      FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB;
